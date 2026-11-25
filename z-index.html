@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--
+        ===================== CSS Z-INDEX =====================
+        z-index decides which element appears ON TOP when elements overlap.
+        Think of the screen as a stack of papers:
+          - x-axis = left / right
+          - y-axis = up / down
+          - z-axis = towards you / away from you  (this is what z-index controls)
+
+        RULES:
+          1. Higher z-index = closer to you (on top).
+             Lower z-index  = further away (behind).
+          2. z-index ONLY works on positioned elements
+             (position: relative, absolute, fixed or sticky).
+             It does nothing on position: static (the default).
+          3. If no z-index is given, it is "auto" (treated like 0),
+             and elements later in the HTML are painted on top of earlier ones.
+          4. z-index can be negative (e.g. -1) to push an element behind others.
+
+        In this example, all 3 boxes overlap:
+          blue  (z-index: 2)    -> on TOP
+          red   (z-index: 1)    -> in the MIDDLE
+          green (no z-index)    -> at the BOTTOM, even though it comes last in the HTML
+        ========================================================
+    -->
+    <style>
+        /* Parent is "relative" so the absolute children are positioned inside it */
+        .parent{
+            position: relative;
+        }
+
+        /* RED box: z-index 1 -> sits above green, but below blue */
+        .child1{
+            position: absolute;   /* needed for z-index to work */
+            width: 200px;
+            height: 200px;
+            background-color: red;
+            z-index: 1;
+        }
+
+        /* BLUE box: z-index 2 -> highest number, so it is on top of everything */
+        .child2{
+            position: absolute;
+            top: 50px;            /* shifted down and right so it overlaps red */
+            left: 50px;
+            width: 200px;
+            height: 200px;
+            background-color: blue;
+            z-index: 2;
+        }
+
+        /* GREEN box: no z-index (auto = 0) -> lowest, so it goes BEHIND red and blue.
+           Without any z-index on the other boxes, green would be on top
+           because it comes last in the HTML.
+           TRY IT: add "z-index: 3;" here and green will jump to the top! */
+        .child3{
+            position: absolute;
+            top:100px;
+            left: 100px;
+            width: 200px;
+            height: 200px;
+            background-color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Parent container holding 3 overlapping boxes -->
+    <div class="parent">
+        <div class="child1"></div>  <!-- red   (z-index: 1) -->
+        <div class="child2"></div>  <!-- blue  (z-index: 2) -->
+        <div class="child3"></div>  <!-- green (no z-index) -->
+    </div>
+
+</body>
+</html>

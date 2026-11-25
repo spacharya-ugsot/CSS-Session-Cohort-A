@@ -1,0 +1,116 @@
+<!-- RUN this Code -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Transition</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        .notes{
+            max-width: 700px;
+            margin: 30px auto 0;
+            padding: 20px 25px;
+            background-color: #f4f6ff;
+            border-left: 5px solid rgb(4, 6, 102);
+            border-radius: 8px;
+        }
+        .notes h1{
+            margin-top: 0;
+            color: rgb(4, 6, 102);
+        }
+        .notes code{
+            background-color: #e2e6ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        .notes pre{
+            background-color: #1e1e2e;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .hint{
+            text-align: center;
+            font-weight: bold;
+            color: rgb(240, 46, 170);
+        }
+
+        /* ===== DEMO BOX ===== */
+        .box{
+            margin: 40px auto 100px;
+            width: 300px;
+            height: 300px;
+            background-color: rgb(4, 6, 102);
+            border-radius: 40px;
+            /* border: 2px solid black; */
+
+            /*
+              transition: <property> <duration> <timing-function>;
+              - all  -> animate every property that changes
+              - 0.3s -> the change takes 0.3 seconds
+              - ease -> starts slow, speeds up, then slows down at the end
+              NOTE: transition is written on the NORMAL state (.box),
+              so it works both when the mouse enters AND when it leaves.
+            */
+            transition: all 0.3s ease;
+        }
+
+        /* The new values the box moves TO when hovered */
+        .box:hover{
+            /* box-shadow:0px 0px 15px 13px gray ; */
+            box-shadow: rgba(240, 46, 170, 0.4) 0px 5px, rgba(240, 46, 170, 0.3) 0px 10px, rgba(240, 46, 170, 0.2) 0px 15px, rgba(240, 46, 170, 0.1) 0px 20px, rgba(240, 46, 170, 0.05) 0px 25px;
+            background-color: blue;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="notes">
+        <h1>CSS Transition</h1>
+        <p>
+            A <strong>transition</strong> makes a CSS property change <strong>smoothly over time</strong>
+            instead of jumping instantly from one value to another.
+            Without a transition, the hover effect below would just "snap" on.
+        </p>
+
+        <h3>How it works</h3>
+        <ol>
+            <li>The element has a <strong>starting style</strong> (normal state).</li>
+            <li>Something changes the style — e.g. <code>:hover</code>, <code>:focus</code>, or a class added with JavaScript.</li>
+            <li>The browser <strong>animates</strong> between the old and new values for the time you set.</li>
+        </ol>
+
+        <h3>Syntax</h3>
+<pre>transition: property duration timing-function delay;
+
+/* example */
+transition: all 0.3s ease;</pre>
+
+        <ul>
+            <li><code>transition-property</code> – which property to animate (<code>all</code>, <code>background-color</code>, <code>width</code>…)</li>
+            <li><code>transition-duration</code> – how long it takes (<code>0.3s</code>, <code>500ms</code>)</li>
+            <li><code>transition-timing-function</code> – speed curve (<code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>)</li>
+            <li><code>transition-delay</code> – wait before starting (optional, e.g. <code>0.2s</code>)</li>
+        </ul>
+
+        <h3>Remember</h3>
+        <ul>
+            <li>Put <code>transition</code> on the <strong>normal state</strong>, not on <code>:hover</code> — then it animates both in and out.</li>
+            <li>Only properties with in-between values can animate (colors, sizes, opacity, shadows, transform). <code>display</code> cannot.</li>
+            <li>Try changing <code>0.3s</code> to <code>2s</code> below to see the effect clearly!</li>
+        </ul>
+    </div>
+
+    <p class="hint">👇 Hover over the box</p>
+    <div class="box"></div>
+
+</body>
+</html>
