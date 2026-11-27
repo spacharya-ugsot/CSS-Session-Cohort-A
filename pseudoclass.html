@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* .box{
+            width: 200px;
+            height: 200px;
+            background-color: aqua;
+            transition: all 0.3s ease;
+        }
+        .box:hover{
+            width: 400px;
+        } */
+
+        input:active{
+            background-color: blueviolet;
+        }
+        input:focus{
+            border: 2px solid blue;
+        }
+        p:nth-child(odd){
+            background-color: aqua;
+        }
+
+        /* p::first-letter{
+            font-size: 30px;
+        } */
+         h1::before{
+            content: "😎";
+         }
+
+         li::marker{
+            content: "🙂";
+         }
+
+         li:hover::marker{
+            content: "😎";
+         }
+
+
+    </style>
+</head>
+<body>
+
+
+    <ul>
+        <li>sample</li>
+        <li>sample</li>
+        <li>sample</li>
+        <li>sample</li>
+        <li>sample</li>
+    </ul>
+
+
+    <h1>welcome </h1>
+
+    <!-- <div class="box"></div> -->
+
+    <!-- <input type="text"> -->
+
+    <!-- <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Blanditiis voluptate pariatur autem, suscipit dolorum veritatis illum ullam sit eum ut?</p> -->
+
+    <div>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <p>Lorem ipsum dolor sit amet.</p>
+    </div>
+    
+</body>
+</html>

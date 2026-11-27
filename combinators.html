@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Q1. how to target all the paragraph tags inside the div */
+        /* 1.Decendant selector:it will target all the child elements(nested as well) inside the parent */
+        /* div p{
+            background-color: aquamarine;
+        } */
+
+        /* Q2. how to target only direct child inside a parent */
+         /* 2. Child Selector: it will target the direct child element only */
+        /* div > p{
+            background-color: tomato;
+        } */
+
+        /* Q3. how to target p tag followed by h2 tag without using class or id selector */
+        /* 3.Adjacent sibling selector : it will target the immediatly followed sibling element */
+        /* h2 + p{
+            background-color: brown;
+        } */
+
+        /* Q4.How to target all the sibling elements after a specific element */
+        /* 4. General sibling selector */
+        /* h2 ~ p{
+            background-color: chartreuse;
+        } */
+    </style>
+</head>
+<body>
+    <div class="demo">
+        <h2 class="head">Lorem ipsum dolor sit amet.</h2>
+        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Reiciendis, natus aperiam dolorum cum tempore inventore?</p>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <p>Lorem ipsum dolor, sit amet consectetur adipisicing.</p>
+        <p>Lorem, ipsum dolor.</p>
+        <p>Lorem, ipsum dolor.</p>
+        <p>Lorem, ipsum dolor.</p>
+        <h2>loremkjdsbcjk</h2>
+        <button>
+            <h2>dfk</h2>
+            <p>Lorem ipsum</p>
+        </button>
+    </div>
+    
+</body>
+</html>

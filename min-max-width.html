@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Width vs Min-Width vs Max-Width</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 100%;
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px dashed gray;
+            box-sizing: border-box;
+        }
+
+        .card {
+            height: 100px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Normal Width */
+        .normal {
+            width: 300px;
+            background-color: lightblue;
+        }
+
+        /* Minimum Width */
+        .minimum {
+            width: 100%;
+            min-width: 300px;
+            background-color: lightgreen;
+        }
+
+        /* Maximum Width */
+        .maximum {
+            width: 100%;
+            max-width: 500px;
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Width Properties</h1>
+
+    <div class="container">
+
+        <h2>1. Normal Width</h2>
+        <div class="card normal">
+            width: 300px;
+        </div>
+
+        <h2>2. Minimum Width</h2>
+        <div class="card minimum">
+            width: 100%; min-width: 300px;
+        </div>
+
+        <h2>3. Maximum Width</h2>
+        <div class="card maximum">
+            width: 100%; max-width: 500px;
+        </div>
+
+    </div>
+</body>
+</html>
